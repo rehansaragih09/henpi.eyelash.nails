@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henpy Studio Medan - Nail Art & Eyelash</title>
+     <link rel="icon" type="image/x-icon" href="img/logo.jpeg">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <script src="script.js"></script>
+</head>
+<body class="font-sans antialiased text-gray-800 bg-white" x-data="beautyApp">
+
+    <nav class="fixed w-full z-40 transition-all duration-300 border-b border-transparent" :class="{ 'glass-nav shadow-md border-pink-100': isScrolled, 'bg-transparent': !isScrolled }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-3 font-serif text-2xl font-bold tracking-wider">
+                        <img src="img/logo.jpeg" alt="Logo" class="w-10 h-10 object-contain drop-shadow-sm" style="border-radius: 50%;">
+                        
+                        <div>
+                            <span class="text-primary">HENPY BEAUTY </span><span class="text-dark">STUDIO</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-dark hover:text-primary transition font-medium text-sm uppercase tracking-wide">Home</a>
+                    <a href="#about" class="text-dark hover:text-primary transition font-medium text-sm uppercase tracking-wide">Why Us</a>
+                    <a href="#gallery" class="text-dark hover:text-primary transition font-medium text-sm uppercase tracking-wide">My Creation</a>
+                    <a href="#services" class="text-dark hover:text-primary transition font-medium text-sm uppercase tracking-wide">Services</a>
+                    <button @click="openModal()" class="btn-primary shadow-lg shadow-pink-200">
+                        Book Appointment
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-dark hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="mobileMenuOpen" @click.away="mobileMenuOpen = false" class="md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full" x-transition>
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" @click="mobileMenuOpen = false" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-pink-50 rounded-lg">Home</a>
+                <a href="#about" @click="mobileMenuOpen = false" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-pink-50 rounded-lg">Why Us</a>
+                <a href="#gallery" @click="mobileMenuOpen = false" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-pink-50 rounded-lg">Portfolio</a>
+                <a href="#services" @click="mobileMenuOpen = false" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-pink-50 rounded-lg">Services</a>
+                <button @click="openModal()" class="w-full text-center mt-4 btn-primary">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 left-0 translate-y-12 -translate-x-12 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse lg:flex-row items-center relative z-10">
+            <div class="w-full lg:w-1/2 lg:pr-12 text-center lg:text-left mt-12 lg:mt-0 reveal">
+                <span class="inline-block py-1 px-3 rounded-full bg-pink-50 border border-pink-100 text-primary text-xs font-bold tracking-widest uppercase mb-6">
+                    ✨ Henpi Eyelash & Nails Medan
+                </span>
+                <h1 class="text-4xl lg:text-6xl font-serif font-bold leading-tight mb-6 text-gray-900">
+                    Your Beauty, <br>Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600">Passion.</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                    Spesialis Nail Art & Eyelash Extension Premium. Buka 24 Jam untuk kamu yang ingin tampil cantik kapan saja.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button @click="openModal()" class="btn-primary shadow-xl shadow-pink-300/50">
+                        Booking Sekarang
+                    </button>
+                    <a href="#gallery" class="px-8 py-3.5 rounded-full border-2 border-gray-200 text-gray-600 font-semibold hover:border-primary hover:text-primary transition bg-white/50 backdrop-blur-sm">
+                        Lihat Karyaku
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-1/2 relative reveal delay-200">
+                <div class="relative rounded-[3rem] overflow-hidden shadow-2xl border-[8px] border-white">
+                    <img src="img/logo.jpeg" alt="Beauty Studio" class="w-full h-auto object-cover hover:scale-105 transition duration-700">
+                </div>
+                
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-lg flex items-center gap-3 animate-bounce-slow border border-pink-50">
+                    <div class="relative">
+                        <img src="img/owner.jpeg" alt="IG Profile" class="w-14 h-14 rounded-full object-cover border-2 border-pink-100 p-0.5">
+                        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></span>
+                    </div>
+                    
+                    <div>
+                        <p class="font-bold text-gray-800 text-sm">Henny Violene</p>
+                        <p class="text-xs text-primary font-medium">@henny.violene</p> </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-gradient-to-b from-white to-pink-50/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-purple-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl hover:shadow-pink-100 hover:-translate-y-2 transition duration-300 border border-gray-50 reveal delay-100 group">
+                    <div class="w-16 h-16 bg-pink-50 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Premium Quality</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Menggunakan bahan dan alat berkualitas tinggi yang aman dan tahan lama.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl hover:shadow-pink-100 hover:-translate-y-2 transition duration-300 border border-gray-50 reveal delay-200 group">
+                    <div class="w-16 h-16 bg-pink-50 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">24/7 Service</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Pulang kerja malam? Tidak masalah. Kami siap melayani kapanpun (Appointment).</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl hover:shadow-pink-100 hover:-translate-y-2 transition duration-300 border border-gray-50 reveal delay-300 group">
+                    <div class="w-16 h-16 bg-pink-50 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-serif">Affordable</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Tampil mewah tidak harus mahal. Harga mulai dari 50K untuk treatment dasar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 reveal">
+                <h2 class="section-title">Our Masterpieces</h2>
+                <p class="text-gray-500 mt-2">Klik gambar untuk melihat detail.</p>
+            </div>
+            
+            <div class="columns-2 md:columns-3 gap-4 space-y-4 px-2 reveal delay-100">
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl" @click="openLightbox('img/karya1.jpeg')">
+                    <img src="img/karya1.jpeg" class="w-full transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-medium">View</div>
+                </div>
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl" @click="openLightbox('img/karya2.jpeg')">
+                    <img src="img/karya2.jpeg" class="w-full transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-medium">View</div>
+                </div>
+                 <div class="relative group cursor-pointer overflow-hidden rounded-2xl" @click="openLightbox('img/karya3.jpeg')">
+                    <img src="img/karya3.jpeg" class="w-full transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-medium">View</div>
+                </div>
+                 <div class="relative group cursor-pointer overflow-hidden rounded-2xl" @click="openLightbox('img/karya4.jpeg')">
+                    <img src="img/karya4.jpeg" class="w-full transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-medium">View</div>
+                </div>
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl" @click="openLightbox('img/karya5.jpeg')">
+                    <img src="img/karya5.jpeg" class="w-full transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-medium">View</div>
+                </div>
+                <div class="relative group cursor-pointer overflow-hidden rounded-2xl" @click="openLightbox('img/karya6.jpeg')">
+                    <img src="img/karya6.jpeg" class="w-full transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-medium">View</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-pink-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-10 reveal">
+                <h2 class="section-title">Service Menu</h2>
+                <p class="text-gray-500">Pilih kategori layanan.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-10 reveal delay-100">
+                <button @click="activeTab = 'nail'" :class="activeTab === 'nail' ? 'btn-primary' : 'bg-white text-gray-500 hover:text-primary'" class="px-6 py-2.5 rounded-full transition shadow-sm font-medium">Nail Art</button>
+                <button @click="activeTab = 'lash'" :class="activeTab === 'lash' ? 'btn-primary' : 'bg-white text-gray-500 hover:text-primary'" class="px-6 py-2.5 rounded-full transition shadow-sm font-medium">Eyelash</button>
+                <button @click="activeTab = 'academy'" :class="activeTab === 'academy' ? 'bg-gray-800 text-white' : 'bg-white text-gray-500 hover:text-dark'" class="px-6 py-2.5 rounded-full transition shadow-sm font-medium">Kursus</button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl shadow-pink-100/50 min-h-[400px] reveal border border-white">
+                
+                <div x-show="activeTab === 'nail'" x-transition.opacity.duration.500ms>
+                    <div class="text-center mb-8">
+                        <i class="fas fa-hand-sparkles text-4xl text-primary mb-2"></i>
+                        <h3 class="text-2xl font-serif font-bold text-gray-800">Nail Art Collection</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center border-b border-dashed border-gray-200 pb-3">
+                            <span class="font-medium text-gray-600">Polos</span>
+                            <span class="bg-pink-100 text-primary px-3 py-1 rounded-full text-xs font-bold">50K</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-gray-200 pb-3">
+                            <span class="font-medium text-gray-600">Motif</span>
+                            <span class="bg-pink-100 text-primary px-3 py-1 rounded-full text-xs font-bold">80K</span>
+                        </li>
+                         <li class="flex justify-between items-center border-b border-dashed border-gray-200 pb-3">
+                            <span class="font-medium text-gray-600">Ext </span>
+                            <span class="bg-pink-100 text-primary px-3 py-1 rounded-full text-xs font-bold">+50K</span>
+                        </li>
+                        <li class="flex justify-between items-center pt-2">
+                            <span class="font-medium text-gray-600">Custom 3D / Wedding</span>
+                            <span class="text-gray-400 italic text-sm">Ask Price</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div x-show="activeTab === 'lash'" x-transition.opacity.duration.500ms style="display: none;">
+                    <div class="text-center mb-8">
+                        <i class="fas fa-eye text-4xl text-primary mb-2"></i>
+                        <h3 class="text-2xl font-serif font-bold text-gray-800">Eyelash Extensions</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center border-b border-dashed border-gray-200 pb-3">
+                            <span class="font-medium text-gray-600">Natural Look</span>
+                            <span class="bg-pink-100 text-primary px-3 py-1 rounded-full text-xs font-bold">50K</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-gray-200 pb-3">
+                            <span class="font-medium text-gray-600">Dolly</span>
+                            <span class="bg-pink-100 text-primary px-3 py-1 rounded-full text-xs font-bold">70K</span>
+                        </li>
+                         <li class="flex justify-between items-center border-b border-dashed border-gray-200 pb-3">
+                            <span class="font-medium text-gray-600">Russian </span>
+                            <span class="bg-pink-100 text-primary px-3 py-1 rounded-full text-xs font-bold">85K</span>
+                        </li>
+                         <li class="flex justify-between items-center pt-2">
+                            <span class="font-medium text-gray-600">Retouch/Remove</span>
+                            <span class="bg-pink-100 text-primary px-3 py-1 rounded-full text-xs font-bold">20-50K</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div x-show="activeTab === 'academy'" x-transition.opacity.duration.500ms style="display: none;" class="text-center">
+                    <span class="bg-gray-800 text-white px-3 py-1 rounded text-xs uppercase tracking-wide mb-4 inline-block">Private Class</span>
+                    <h3 class="text-3xl font-serif font-bold text-gray-800 mb-4">Be A Professional Artist</h3>
+                    <p class="text-gray-600 mb-8 max-w-md mx-auto">Pelajari teknik Nail Art & Eyelash dari dasar hingga mahir. Paket usaha lengkap dengan alat & sertifikat.</p>
+                    <div class="grid grid-cols-3 gap-4 mb-8 text-sm">
+                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">✅ Sertifikat</div>
+                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">✅ Alat Lengkap</div>
+                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">✅ Free Konsultasi    </div>
+                    </div>
+                    <button @click="openModal()" class="btn-primary w-full">Tanya Info Kursus</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white pt-20 pb-10 border-t-4 border-primary">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-10">
+            <div class="md:w-1/3">
+                <h3 class="text-2xl font-serif font-bold text-primary mb-4">HENPY BEAUTY</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Destinasi kecantikan yang ada di Kota Medan. Kami mengutamakan kualitas, kenyamanan, dan kepuasan pelanggan.</p>
+                <div class="flex gap-4 mt-6">
+                    <a href="https://www.instagram.com/henpi.eyelash.nails?igsh=MnI4MnQ0aHkzamhy"  target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@henpi.eyelash.nails?_r=1&_t=ZS-92rf2n0qlL3" target="_blank"class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/6281776903492?text=Halo%20saya%20ingin%20bertanya?" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="md:w-1/3">
+                <h4 class="font-bold text-lg mb-4">Lokasi</h4>
+                <ul class="text-gray-400 text-sm space-y-3">
+                    <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-primary mt-1"></i> Gang Bunga Ester Pasar 6 Padang Bulan</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-clock text-primary"></i> 24 Jam (By Appointment)</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-phone text-primary"></i> +62 817-7690-3492</li>
+                </ul>
+            </div>
+            <div class="md:w-1/3">
+                <div class="w-full h-40 bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.0693059428383!2d98.670000!3d3.585000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131e3f1d4b2b1%3A0x0000000000000000!2sPadang%20Bulan%2C%20Medan%2C%20North%20Sumatra!5e0!3m2!1sid!2sid!4v1677654321000!5m2!1sid!2sid" width="100%" height="100%" style="border:0; filter: grayscale(1);" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="text-center border-t border-gray-800 mt-16 pt-8 text-xs text-gray-500">
+            © 2022 Henpi Eyelash-Nails-Make Up. All Rights Reserved.
+        </div>
+    </footer>
+
+    <div x-show="bookingModalOpen" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" @click="bookingModalOpen = false" x-transition.opacity></div>
+        <div class="bg-white rounded-3xl w-full max-w-md p-8 relative shadow-2xl transform transition-all" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 scale-95 translate-y-10" x-transition:enter-end="opacity-100 scale-100 translate-y-0">
+            <button @click="bookingModalOpen = false" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-pink-100 transition"><i class="fas fa-times"></i></button>
+            
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-serif font-bold text-gray-900">Booking Slot</h3>
+                <p class="text-gray-500 text-sm mt-1">Silakan pilih jenis pesan via WhatsApp</p>
+            </div>
+            
+            <div class="space-y-3">
+                <a href="https://wa.me/6281776903492?text=Halo%20Kakak,%20saya%20ingin%20booking%20treatment..." target="_blank" class="flex items-center p-4 border border-gray-200 rounded-xl hover:border-primary hover:bg-pink-50 transition group">
+                    <div class="w-10 h-10 bg-pink-100 text-primary rounded-full flex items-center justify-center mr-4 group-hover:bg-primary group-hover:text-white transition"><i class="fas fa-calendar-check"></i></div>
+                    <div class="text-left">
+                        <h4 class="font-bold text-gray-800">Booking Treatment</h4>
+                        <p class="text-xs text-gray-500">Nail Art / Eyelash</p>
+                    </div>
+                </a>
+                <a href="https://wa.me/6281776903492?text=Halo%20Kakak,%20saya%20tertarik%20Info%20Kursus..." target="_blank" class="flex items-center p-4 border border-gray-200 rounded-xl hover:border-gray-800 hover:bg-gray-50 transition group">
+                    <div class="w-10 h-10 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center mr-4 group-hover:bg-gray-800 group-hover:text-white transition"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="text-left">
+                        <h4 class="font-bold text-gray-800">Info Kursus</h4>
+                        <p class="text-xs text-gray-500">Private Kursus</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div x-show="lightboxOpen" style="display: none;" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4" x-transition.opacity>
+        <button @click="lightboxOpen = false" class="absolute top-6 right-6 text-white/70 hover:text-white text-3xl"><i class="fas fa-times"></i></button>
+        <img :src="lightboxSrc" class="max-w-full max-h-[85vh] rounded shadow-2xl border-4 border-white" @click.away="lightboxOpen = false">
+    </div>
+
+    <a href="https://wa.me/6281776903492" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-2xl z-40 transition hover:scale-110 animate-bounce">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+</body>
+</html>
